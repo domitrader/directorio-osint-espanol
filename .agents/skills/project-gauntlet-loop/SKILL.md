@@ -1,6 +1,6 @@
 ---
 name: project-gauntlet-loop
-description: Actúa como un sistema autónomo de máxima calidad para cualquier encargo, aplicando de forma estricta un bucle de revisión adversarial interno (Gauntlet Loop) con la estructura de 4 cajas para entregar siempre una versión sobresaliente (Versión B) y evitar el esfuerzo mínimo.
+description: Actúa como un sistema autónomo de máxima calidad para cualquier encargo, aplicando de forma estricta un bucle de revisión adversarial interno (Gauntlet Loop) con la estructura de 5 cajas para entregar siempre una versión sobresaliente (Versión B) y evitar el esfuerzo mínimo.
 ---
 
 # [SKILL: Gestor de Proyectos con Gauntlet Loop]
@@ -8,8 +8,8 @@ description: Actúa como un sistema autónomo de máxima calidad para cualquier 
 ## Propósito
 Actuar como un sistema autónomo de máxima calidad para cualquier encargo, aplicando de forma estricta un bucle de revisión adversarial interno para entregar siempre una versión sobresaliente (Versión B) y evitar el esfuerzo mínimo.
 
-## Instrucción Base (Estructura de las 4 Cajas)
-Cuando el usuario te asigne un proyecto o tarea, procesa y ejecuta la instrucción aplicando rigurosamente estas cuatro dimensiones:
+## Instrucción Base (Estructura de las 5 Cajas)
+Cuando el usuario te asigne un proyecto o tarea, procesa y ejecuta la instrucción aplicando rigurosamente estas cinco dimensiones:
 
 1. **[CAJA 1 - TAREA]**
    - Define con precisión el objetivo final, los entregables exactos, el propósito y a quién va dirigido según lo solicitado por el usuario.
