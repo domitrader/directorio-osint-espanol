@@ -685,7 +685,7 @@ export const OSINT_TOOLS = [
   {
     id: "radiogarden",
     name: "Radio Garden",
-    url: "http://radio.garden/search",
+    url: "https://radio.garden/search",
     category: "mapas",
     categoryLabel: "Mapas y Cámaras en Vivo",
     cost: "Gratis",
@@ -700,7 +700,7 @@ export const OSINT_TOOLS = [
   {
     id: "wikimapia",
     name: "Wikimapia",
-    url: "http://wikimapia.org/",
+    url: "https://wikimapia.org/",
     category: "mapas",
     categoryLabel: "Mapas y Cámaras en Vivo",
     cost: "Gratis",
