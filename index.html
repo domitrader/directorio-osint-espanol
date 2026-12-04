@@ -24,17 +24,8 @@
   <!-- Estilos CyberCommand v3.0 -->
   <link rel="stylesheet" href="./css/styles.css?v=3.1.0">
 
-  <!-- Script de detección temprana de tema -->
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('osint_theme_v3');
-      if (savedTheme === 'light') {
-        document.documentElement.classList.add('theme-light');
-      } else {
-        document.documentElement.classList.remove('theme-light');
-      }
-    })();
-  </script>
+  <!-- Detección temprana de tema (externo para cumplir CSP) -->
+  <script src="./js/theme.js?v=3.1.0"></script>
 </head>
 <body>
 
