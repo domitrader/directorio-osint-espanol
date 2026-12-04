@@ -6,6 +6,16 @@
 
 import { CATEGORIES, OSINT_TOOLS, WORKFLOWS, OSINT_DORKS } from "./data.js?v=3.1.0";
 
+// Lectura segura de localStorage: si el valor está corrupto, usa el valor por defecto
+function safeParse(key, fallback) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return v ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 class OsintHubApp {
   constructor() {
     this.state = {
@@ -16,8 +26,8 @@ class OsintHubApp {
       search: "",
       onlyFavorites: false,
       workflowFilter: null,
-      favorites: new Set(JSON.parse(localStorage.getItem("osint_favs_v3") || "[]")),
-      workflowProgress: JSON.parse(localStorage.getItem("osint_wf_progress_v3") || "{}"),
+      favorites: new Set(Array.isArray(safeParse("osint_favs_v3", [])) ? safeParse("osint_favs_v3", []) : []),
+      workflowProgress: safeParse("osint_wf_progress_v3", {}),
       activeWorkflow: WORKFLOWS[0].id,
       theme: localStorage.getItem("osint_theme_v3") || "dark"
     };
@@ -647,7 +657,7 @@ class OsintHubApp {
       return `
         <div style="background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:0.75rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
-            <strong style="font-size:0.8rem; color:var(--text-primary);">${dork.title}</strong>
+            <strong style="font-size:0.8rem; color:var(--text-primary);">${this.escapeHtml(dork.title)}</strong>
             <div style="display:flex; gap:0.4rem;">
               <button class="btn-tactical" data-copy-dork="${this.escapeHtml(finalSyntax)}" style="padding:0.2rem 0.5rem; font-size:0.68rem;">Copiar</button>
               <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="btn-tactical primary" style="padding:0.2rem 0.5rem; font-size:0.68rem;">Abrir en Google ↗</a>
@@ -656,7 +666,7 @@ class OsintHubApp {
           <code class="font-mono" style="display:block; font-size:0.72rem; color:var(--accent-cyan); background:var(--bg-surface); padding:0.45rem 0.65rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); word-break:break-all;">
             ${this.escapeHtml(finalSyntax)}
           </code>
-          <p style="font-size:0.7rem; color:var(--text-muted); margin-top:0.35rem;">💡 ${dork.tip}</p>
+          <p style="font-size:0.7rem; color:var(--text-muted); margin-top:0.35rem;">💡 ${this.escapeHtml(dork.tip)}</p>
         </div>
       `;
     }).join("");
@@ -815,7 +825,8 @@ class OsintHubApp {
     const toast = document.createElement("div");
     toast.className = "toast";
     const icon = type === "success" ? "✓" : (type === "info" ? "ℹ" : "✕");
-    toast.innerHTML = `<span style="color:${type === 'success' ? 'var(--accent-emerald)' : 'var(--accent-cyan)'}; font-weight:800;">${icon}</span> <span>${message}</span>`;
+    toast.innerHTML = `<span style="color:${type === 'success' ? 'var(--accent-emerald)' : 'var(--accent-cyan)'}; font-weight:800;">${icon}</span> <span></span>`;
+    toast.lastElementChild.textContent = message;
     
     this.dom.toastContainer.appendChild(toast);
     setTimeout(() => {
